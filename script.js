@@ -43,7 +43,7 @@
   }
   function renderGrid(){
     const grid=$("videoGrid"); if(!grid)return;
-    const list=filtered(), perPage=Math.max(1,Number(cfg.videosPerPage)||30), pages=Math.max(1,Math.ceil(list.length/perPage));
+    const list=filtered(), perPage=Math.max(1,Number(cfg.videosPerPage)||32), pages=Math.max(1,Math.ceil(list.length/perPage));
     currentPage=Math.min(currentPage,pages);
     grid.innerHTML=list.slice((currentPage-1)*perPage,currentPage*perPage).map(card).join("");
     $("emptyState").hidden=list.length>0;
