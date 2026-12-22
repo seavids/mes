@@ -78,13 +78,12 @@
     "views": 2100
   },
   {
-    "id": "sample-07",
-    "title": "Popular Collection",
-    "description": "Video thumbnail",
-    "category": "Popular",
-    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "id": "momo-lee",
+    "title": "Momo Lee",
+    "category": "BBW",
+    "thumbnail": "https://baddiehub.com/wp-content/uploads/2026/12/molee.jpg",
     "type": "mp4",
-    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "src": "https://cdn.baddiehub.com/molee.mp4",
     "tags": [
       "popular"
     ],
