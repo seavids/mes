@@ -35,8 +35,6 @@
       const text=`${v.title||""} ${v.description||""} ${(v.tags||[]).join(" ")}`.toLowerCase();
       const matchesSearch=text.includes(searchTerm.toLowerCase());
       let matchesCat=activeCategory==="All" || v.category===activeCategory;
-      if(activeCategory==="Popular") matchesCat=(v.views||0)>=3000 || v.category==="Popular";
-      if(activeCategory==="Trending") matchesCat=(v.tags||[]).includes("trending") || v.category==="Trending";
       return matchesSearch && matchesCat;
     });
   }
