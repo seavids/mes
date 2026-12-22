@@ -142,8 +142,18 @@
       fullBtn.addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen?.();else frame.requestFullscreen?.();});
       updateMute();
     }
-    const related=videos.filter(x=>x.id!==v.id).slice(0,8);
-    $("relatedGrid").innerHTML=related.map(card).join("");
+    // MORE VIDEOS - 12 RANDOM VIDEOS
+const relatedVideos = videos.filter(video => video.id !== v.id);
+
+// Shuffle videos using the Fisher-Yates algorithm
+for (let i = relatedVideos.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [relatedVideos[i], relatedVideos[j]] = [relatedVideos[j], relatedVideos[i]];
+}
+
+// Display up to 12 random videos
+const randomVideos = relatedVideos.slice(0, 12);
+$("relatedGrid").innerHTML = randomVideos.map(card).join("");
   }
   window.initWatchPage=initWatchPage;
   if(document.getElementById("videoGrid")) initHome();
