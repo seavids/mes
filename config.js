@@ -1,6 +1,6 @@
 /* Edit this file to customize your website. */
 window.SITE_CONFIG = {
-  name: "YOUR BRAND",
+  name: "BLACKVIDS",
   logoText: "▷",                 // Or use an image logo in the header later
   videosPerPage: 8,
   showTopAd: false,
