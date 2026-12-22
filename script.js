@@ -25,7 +25,7 @@
   }
   function categories(){
     const nav=$("categoryNav"); if(!nav) return;
-    const cats=["All","Popular","Latest","Trending","Featured",...new Set(videos.map(v=>v.category).filter(Boolean))];
+    const cats=["All",...new Set(videos.map(v=>v.category).filter(Boolean))];
     const unique=[...new Set(cats)];
     nav.innerHTML=unique.map(c=>`<button class="category-btn ${c===activeCategory?"active":""}" data-category="${escapeAttr(c)}">${escapeHTML(c)}</button>`).join("");
     nav.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeCategory=b.dataset.category;currentPage=1;categories();renderGrid();}));
