@@ -51,13 +51,12 @@
     "views": 700
   },
   {
-    "id": "sample-05",
-    "title": "Trending Now",
-    "description": "Video thumbnail",
-    "category": "Trending",
-    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "id": "majesty-11",
+    "title": "Majesty",
+    "category": "Ebony",
+    "thumbnail": "https://baddiehub.com/wp-content/uploads/2026/12/9698941.jpg",
     "type": "mp4",
-    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "src": "https://cdn.baddiehub.com/969894.mp4",
     "tags": [
       "trending"
     ],
