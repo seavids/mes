@@ -14,13 +14,12 @@
     "views": 1200
   },
   {
-    "id": "sample-02",
-    "title": "Popular Videos",
-    "description": "Video thumbnail",
-    "category": "Popular",
-    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "id": "prettyassjas-42",
+    "title": "prettyassjas",
+    "category": "Tattoos",
+    "thumbnail": "https://baddiehub.com/wp-content/uploads/2026/12/845886.jpg",
     "type": "mp4",
-    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "src": "https://cdn.baddiehub.com/845886.mp4",
     "tags": [
       "popular"
     ],
