@@ -142,7 +142,7 @@
       fullBtn.addEventListener("click",()=>{if(document.fullscreenElement)document.exitFullscreen?.();else frame.requestFullscreen?.();});
       updateMute();
     }
-    const related=videos.filter(x=>x.id!==v.id).slice(0,4);
+    const related=videos.filter(x=>x.id!==v.id).slice(0,8);
     $("relatedGrid").innerHTML=related.map(card).join("");
   }
   window.initWatchPage=initWatchPage;
