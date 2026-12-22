@@ -2,7 +2,7 @@
 window.SITE_CONFIG = {
   name: "BLACKVIDS",
   logoText: "▷",                 // Or use an image logo in the header later
-  videosPerPage: 8,
+  videosPerPage: 32,
   showTopAd: false,
   showBottomAd: false,
   showWatchAd: false,
