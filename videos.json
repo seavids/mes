@@ -1,0 +1,109 @@
+[
+  {
+    "id": "sample-01",
+    "title": "Latest Collection",
+    "description": "Video thumbnail",
+    "category": "Latest",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "latest",
+      "collection"
+    ],
+    "featured": true,
+    "views": 1200
+  },
+  {
+    "id": "sample-02",
+    "title": "Popular Videos",
+    "description": "Video thumbnail",
+    "category": "Popular",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "popular"
+    ],
+    "views": 9800
+  },
+  {
+    "id": "sample-03",
+    "title": "Featured Content",
+    "description": "Video thumbnail",
+    "category": "Featured",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "featured"
+    ],
+    "featured": true,
+    "views": 3400
+  },
+  {
+    "id": "sample-04",
+    "title": "New Releases",
+    "description": "Video thumbnail",
+    "category": "Latest",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "new"
+    ],
+    "views": 700
+  },
+  {
+    "id": "sample-05",
+    "title": "Trending Now",
+    "description": "Video thumbnail",
+    "category": "Trending",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "trending"
+    ],
+    "views": 5600
+  },
+  {
+    "id": "sample-06",
+    "title": "Editor's Pick",
+    "description": "Video thumbnail",
+    "category": "Featured",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "featured"
+    ],
+    "views": 2100
+  },
+  {
+    "id": "sample-07",
+    "title": "Popular Collection",
+    "description": "Video thumbnail",
+    "category": "Popular",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "popular"
+    ],
+    "views": 8100
+  },
+  {
+    "id": "sample-08",
+    "title": "Latest Update",
+    "description": "Video thumbnail",
+    "category": "Latest",
+    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "type": "mp4",
+    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "tags": [
+      "latest"
+    ],
+    "views": 450
+  }
+]

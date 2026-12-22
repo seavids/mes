@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Brand — Discover Videos</title>
+  <meta name="description" content="Discover the latest videos and collections on Your Brand.">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://YOUR-DOMAIN.example/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Your Brand — Discover Videos">
+  <meta property="og:description" content="Explore the latest videos and collections.">
+  <meta name="theme-color" content="#101116">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html" aria-label="Home">
+        <span class="brand-mark" id="brandMark">▷</span>
+        <span id="brandName">YOUR BRAND</span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-btn" id="focusSearch" aria-label="Focus search">⌕</button>
+        <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">☰</button>
+      </div>
+    </header>
+    <div class="site-menu" id="siteMenu" hidden>
+      <div class="site-menu-heading">Menu</div>
+      <button type="button" class="site-menu-item" data-menu-action="home">Home</button>
+      <button type="button" class="site-menu-item" data-menu-action="search">Search videos</button>
+      <div class="site-menu-heading">Categories</div>
+      <div id="menuCategories" class="menu-categories"></div>
+    </div>
+
+    <main>
+      <section class="intro-panel">
+        <h1>Discover Videos</h1>
+        <p>Explore the latest videos and collections.</p>
+        <label class="search-wrap">
+          <span class="sr-only">Search videos</span>
+          <input id="searchInput" type="search" placeholder="Search videos..." autocomplete="off">
+        </label>
+      </section>
+
+      <nav class="category-row" id="categoryNav" aria-label="Video categories"></nav>
+
+      <div class="ad-slot ad-top" id="topAd" hidden>
+        <a href="#" target="_blank" rel="sponsored noopener"><span>Advertisement</span></a>
+      </div>
+
+      <section class="video-grid" id="videoGrid" aria-label="Videos"></section>
+      <p class="empty-state" id="emptyState" hidden>No videos found. Try another search.</p>
+
+      <nav class="pagination" aria-label="Pagination">
+        <button id="prevPage" class="page-btn">Previous</button>
+        <span id="pageInfo">Page 1</span>
+        <button id="nextPage" class="page-btn">Next</button>
+      </nav>
+
+      <div class="ad-slot ad-bottom" id="bottomAd" hidden>
+        <a href="#" target="_blank" rel="sponsored noopener"><span>Advertisement</span></a>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span id="footerBrand">YOUR BRAND</span>
+      <span>© <span id="year"></span> All rights reserved.</span>
+    </footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

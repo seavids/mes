@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Video — Your Brand</title>
+  <meta name="description" content="Watch videos on Your Brand.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#101116">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">▷</span><span id="brandName">YOUR BRAND</span></a>
+      <a class="back-link" href="index.html">← Browse videos</a>
+    </header>
+    <main class="watch-main">
+      <div class="player-frame" id="playerFrame">
+        <div class="player-placeholder">Loading video…</div>
+      </div>
+      <section class="watch-details">
+        <p class="eyebrow" id="watchCategory">VIDEO</p>
+        <h1 id="watchTitle">Loading…</h1>
+        <p id="watchDescription" class="watch-description"></p>
+      </section>
+      <div class="ad-slot" id="watchAd" hidden><a href="#" target="_blank" rel="sponsored noopener"><span>Advertisement</span></a></div>
+      <h2 class="section-heading">More videos</h2>
+      <section class="video-grid related-grid" id="relatedGrid"></section>
+    </main>
+    <footer class="footer"><span id="footerBrand">YOUR BRAND</span><span>© <span id="year"></span> All rights reserved.</span></footer>
+  </div>
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script>window.initWatchPage && window.initWatchPage();</script>
+</body>
+</html>
