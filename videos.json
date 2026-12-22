@@ -11,20 +11,17 @@
       "collection"
     ],
     "featured": true,
-    "views": 1200
   },
   {
-    "id": "sample-02",
-    "title": "Popular Videos",
-    "description": "Video thumbnail",
-    "category": "Popular",
-    "thumbnail": "https://placehold.co/800x450/343642/ffffff?text=Video+Thumbnail",
+    "id": "tokyo-drift-anni-star",
+    "title": "Tokyo Drift & Anni Star",
+    "category": "Tattoos",
+    "thumbnail": "https://baddiehub.com/wp-content/uploads/2026/12/bxdr80.jpg",
     "type": "mp4",
-    "src": "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+    "src": "https://cdn.baddiehub.com/bxdr80.mp4",
     "tags": [
       "popular"
     ],
-    "views": 9800
   },
   {
     "id": "sample-03",
