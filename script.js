@@ -52,10 +52,96 @@
   }
   async function initHome(){
     applyBrand(); await loadVideos(); categories(); renderGrid();
-    $("searchInput")?.addEventListener("input",e=>{searchTerm=e.target.value;currentPage=1;renderGrid();});
+    const searchInput = $("searchInput");
+    const searchModal = $("searchModal");
+    const closeSearchBtn = $("closeSearch");
+    const searchForm = $("popupSearchForm");
+    const searchTags = $("searchTags");
+
+    const openSearch = () => {
+      if (!searchModal) return;
+      closeMenu();
+      searchModal.hidden = false;
+      requestAnimationFrame(() => {
+        searchModal.classList.add("active");
+        searchModal.setAttribute("aria-hidden", "false");
+        searchInput?.focus();
+      });
+      document.body.style.overflow = "hidden";
+    };
+
+    const closeSearch = () => {
+      if (!searchModal) return;
+      searchModal.classList.remove("active");
+      searchModal.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      window.setTimeout(() => {
+        if (!searchModal.classList.contains("active")) searchModal.hidden = true;
+      }, 260);
+    };
+
+    searchInput?.addEventListener("input", e => {
+      searchTerm = e.target.value.trim();
+      currentPage = 1;
+      renderGrid();
+      searchTags?.querySelectorAll("button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tag.toLowerCase() === searchTerm.toLowerCase());
+      });
+    });
+
+    // Build tag suggestions from the actual tags in videos.json.
+    if (searchTags) {
+      const tagCounts = new Map();
+      videos.forEach(video => {
+        const list = Array.isArray(video.tags) ? video.tags : (typeof video.tags === "string" ? video.tags.split(",") : []);
+        list.forEach(value => {
+          const tag = String(value).trim();
+          if (tag) tagCounts.set(tag, (tagCounts.get(tag) || 0) + 1);
+        });
+      });
+      const popularTags = [...tagCounts.entries()]
+        .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+        .slice(0, 18)
+        .map(([tag]) => tag);
+
+      searchTags.innerHTML = popularTags.length
+        ? popularTags.map(tag => `<button type="button" data-tag="${escapeAttr(tag)}">${escapeHTML(tag)}</button>`).join("")
+        : `<span class="search-tags-empty">Tags will appear here when videos.json contains video tags.</span>`;
+
+      searchTags.querySelectorAll("[data-tag]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          searchInput.value = btn.dataset.tag;
+          searchTerm = btn.dataset.tag;
+          activeCategory = "All";
+          currentPage = 1;
+          categories();
+          searchTags.querySelectorAll("button").forEach(item => item.classList.toggle("active", item === btn));
+          renderGrid();
+          closeSearch();
+        });
+      });
+    }
+
+    openBtnSearch();
+    function openBtnSearch() {
+      $("focusSearch")?.addEventListener("click", openSearch);
+      closeSearchBtn?.addEventListener("click", closeSearch);
+      searchModal?.addEventListener("click", e => {
+        if (e.target === searchModal) closeSearch();
+      });
+      searchForm?.addEventListener("submit", e => {
+        e.preventDefault();
+        searchTerm = searchInput?.value.trim() || "";
+        currentPage = 1;
+        renderGrid();
+        closeSearch();
+      });
+      document.addEventListener("keydown", e => {
+        if (e.key === "Escape" && searchModal?.classList.contains("active")) closeSearch();
+      });
+    }
     $("prevPage")?.addEventListener("click",()=>{currentPage--;renderGrid();window.scrollTo({top:0,behavior:"smooth"});});
     $("nextPage")?.addEventListener("click",()=>{currentPage++;renderGrid();window.scrollTo({top:0,behavior:"smooth"});});
-    $("focusSearch")?.addEventListener("click",()=>$("searchInput")?.focus());
     const menuToggle = $("menuToggle");
     const siteMenu = $("siteMenu");
     const menuCategories = $("menuCategories");
@@ -89,8 +175,8 @@
       window.scrollTo({top:0, behavior:"smooth"});
     });
     siteMenu?.querySelector('[data-menu-action="search"]')?.addEventListener("click", () => {
-      closeMenu(); $("searchInput")?.focus();
-      document.querySelector(".intro-panel")?.scrollIntoView({behavior:"smooth", block:"center"});
+      closeMenu();
+      openSearch();
     });
     document.addEventListener("click", e => {
       if (siteMenu && !siteMenu.hidden && !siteMenu.contains(e.target) && !menuToggle?.contains(e.target)) closeMenu();
