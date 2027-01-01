@@ -7,35 +7,112 @@
   <title>Blackvids</title>
   <link rel="icon" type="image/png" href="/favicon.png">
   <link rel="apple-touch-icon" href="/favicon.png">
-  <meta name="description" content="Blackvids : a hand-picked playlist of the best baddie porn on Blackvids. Free HD sextapes, twerking, thick and ebony baddies and collabs, updated often.">
+  <meta name="description" content="Blackvids">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#101116">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="site-shell">
+
+    <!-- HEADER -->
     <header class="topbar">
-      <a class="brand" href="index.html"><span class="brand-mark" id="brandMark">▷</span><span id="brandName">Blackvids</span></a>
-      <a class="back-link" href="index.html">← Browse videos</a>
+      <a class="brand" href="index.html">
+        <span class="brand-mark" id="brandMark">▷</span>
+        <span id="brandName">Blackvids</span>
+      </a>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="focusSearch"
+          type="button" aria-label="Search" title="Search">⌕</button>
+
+        <button class="icon-btn" id="menuToggle"
+          type="button" aria-label="Menu" aria-expanded="false"
+          aria-controls="siteMenu" title="Menu">☰</button>
+      </div>
+
+      <!-- MENU -->
+      <div class="site-menu" id="siteMenu" hidden>
+        <div class="site-menu-heading">Navigation</div>
+        <button class="site-menu-item" type="button"
+          data-menu-action="home">Home</button>
+        <button class="site-menu-item" type="button"
+          data-menu-action="search">Search videos</button>
+
+        <div class="site-menu-heading">Categories</div>
+        <div class="menu-categories" id="menuCategories"></div>
+      </div>
     </header>
+
+    <!-- VIDEO PLAYER -->
     <main class="watch-main">
       <div class="player-frame" id="playerFrame">
         <div class="player-placeholder">Loading video…</div>
       </div>
+
       <section class="watch-details">
         <p class="eyebrow" id="watchCategory">VIDEO</p>
         <h1 id="watchTitle">Loading…</h1>
         <p id="watchDescription" class="watch-description"></p>
       </section>
-      <div class="ad-slot" id="watchAd" hidden><a href="#" target="_blank" rel="sponsored noopener"><span>Advertisement</span></a></div>
+
+      <div class="ad-slot" id="watchAd" hidden>
+        <a href="#" target="_blank" rel="sponsored noopener">
+          <span>Advertisement</span>
+        </a>
+      </div>
+
       <h2 class="section-heading">More videos</h2>
       <section class="video-grid related-grid" id="relatedGrid"></section>
     </main>
-    <footer class="footer"><span id="footerBrand">Blackvids</span><span>© <span id="year"></span> All rights reserved.</span></footer>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span id="footerBrand">Blackvids</span>
+      <span>© <span id="year"></span> All rights reserved.</span>
+    </footer>
+
   </div>
+
+  <!-- SEARCH POPUP -->
+  <div class="search-modal" id="searchModal"
+    hidden aria-hidden="true">
+    <div class="search-popup">
+
+      <button class="close-search" id="closeSearch"
+        type="button" aria-label="Close">&times;</button>
+
+      <h2 class="search-title">Search<span>.</span></h2>
+
+      <p class="search-description">
+        What are you looking for? Search for videos
+        using keywords or tags.
+      </p>
+
+      <form class="search-form" id="popupSearchForm">
+        <input
+          type="search"
+          id="searchInput"
+          placeholder="What are you looking for?"
+          autocomplete="off"
+          required>
+        <button type="submit">SEARCH</button>
+      </form>
+
+      <div class="search-tags-section">
+        <h3>Search by tag</h3>
+        <div class="search-tags" id="searchTags"></div>
+      </div>
+
+    </div>
+  </div>
+
   <script src="config.js"></script>
   <script src="script.js"></script>
-  <script>window.initWatchPage && window.initWatchPage();</script>
+  <script>
+    window.initWatchPage && window.initWatchPage();
+  </script>
+
 </body>
 <script>(function(s){s.dataset.zone='12536750',s.src='https://al5sm.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
 <!-- Histats.com  START  (aync)-->
@@ -49,5 +126,5 @@ hs.src = ('//s10.histats.com/js15_as.js');
 (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
 })();</script>
 <noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?4999790&101" alt="web statistics" border="0"></a></noscript>
-<!-- Histats.com  END  -->  
+<!-- Histats.com  END  -->
 </html>
