@@ -216,3 +216,8 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui
 .search-form input{flex-basis:100%}
 .search-form button{margin-left:auto}
 }
+/* Samakan ukuran More videos dengan tag kategori */
+.more-videos-title {
+  font-size: 14px !important;
+  font-weight: 600;
+}
