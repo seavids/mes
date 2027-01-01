@@ -56,6 +56,7 @@
     const searchModal = $("searchModal");
     const closeSearchBtn = $("closeSearch");
     const searchForm = $("popupSearchForm");
+    const searchTags = $("searchTags");
 
     const openSearch = () => {
       if (!searchModal) return;
