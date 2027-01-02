@@ -1,0 +1,70 @@
+
+name: Automatic Sitemap
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate sitemap
+        env:
+          SITE_URL: https://blackvids.org
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          from datetime import date
+          from xml.etree.ElementTree import Element, SubElement, ElementTree
+
+          base = os.environ["SITE_URL"].rstrip("/")
+          today = date.today().isoformat()
+
+          # Hanya halaman statis umum yang diizinkan
+          pages = [
+              "index.html",
+              "about.html",
+              "contact.html",
+              "privacy-policy.html",
+              "terms.html"
+          ]
+
+          root = Element(
+              "urlset",
+              xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+          )
+
+          for page in pages:
+              if Path(page).is_file():
+                  url = SubElement(root, "url")
+                  SubElement(url, "loc").text = (
+                      base + "/" if page == "index.html"
+                      else base + "/" + page
+                  )
+                  SubElement(url, "lastmod").text = today
+
+          ElementTree(root).write(
+              "sitemap.xml",
+              encoding="utf-8",
+              xml_declaration=True
+          )
+          PY
+
+      - name: Commit sitemap
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sitemap.xml
+          git diff --cached --quiet || git commit -m "Update sitemap automatically"
+          git push
